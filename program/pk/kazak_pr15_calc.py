@@ -176,3 +176,22 @@ def clear_history():
 ensure_rates_file()
 load_history()
 logger.info("Программа запущена")
+
+def get_transfer_pieces():
+    """
+    Собрать все строки для передачи на телефон.
+    Один кусок — одна запись истории или одна строка журнала.
+    """
+    pieces = []
+    # Сначала записи истории
+    for line in history_lines:
+        pieces.append(line)
+    # Затем строки журнала
+    try:
+        if LOG_FILE.exists():
+            for raw in LOG_FILE.read_text(encoding="utf-8").splitlines():
+                if raw.strip():
+                    pieces.append(raw)
+    except Exception:
+        pass
+    return pieces
