@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="result_ok">#047857</color>
+    <color name="result_error">#B91C1C</color>
+    <color name="history_empty">#666666</color>
+    <color name="history_text">#222222</color>
+</resources>
