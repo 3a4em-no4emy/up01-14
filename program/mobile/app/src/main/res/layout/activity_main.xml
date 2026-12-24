@@ -108,6 +108,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Журнал" />
+        
+        <Button
+            android:id="@+id/receiveButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Принять с компьютера" />
 
         <TextView
             android:id="@+id/resultText"

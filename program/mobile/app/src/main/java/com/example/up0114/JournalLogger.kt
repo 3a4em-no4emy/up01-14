@@ -18,4 +18,10 @@ class JournalLogger(context: Context) {
     private fun log(level: String, message: String) {
         file.appendText("[$level] $message\n")
     }
+
+    fun replaceAll(newLines: List<String>) {
+        file.writeText(
+            if (newLines.isEmpty()) "" else newLines.joinToString("\n") + "\n"
+        )
+    }
 }

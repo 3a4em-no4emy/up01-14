@@ -39,4 +39,14 @@ class HistoryRepository(context: Context) {
         lines.clear()
         save()
     }
+
+    fun reload() {
+        load()
+    }
+
+    fun replaceAll(newLines: List<String>) {
+        lines.clear()
+        lines.addAll(newLines)
+        save()
+    }
 }

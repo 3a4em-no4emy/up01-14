@@ -9,6 +9,7 @@ import com.example.up0114.databinding.ActivityMainBinding
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -30,8 +31,17 @@ class MainActivity : AppCompatActivity() {
         binding.calcButton.setOnClickListener { onCalculate() }
         binding.clearButton.setOnClickListener { onClear() }
         binding.journalButton.setOnClickListener { showJournalDialog() }
+        binding.receiveButton.setOnClickListener {
+            startActivity(Intent(this, QrScannerActivity::class.java))
+        }
 
         journal.info("Программа запущена")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        historyRepo.reload()
+        renderHistory()
     }
 
     private fun onCalculate() {
